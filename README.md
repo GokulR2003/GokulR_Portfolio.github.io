@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gokul R — Hardware Systems & Edge AI Portfolio 🚀
 
-## Getting Started
+![Deployment Status](https://img.shields.io/github/deployments/GokulR2003/GokulR2003.github.io/github-pages?style=flat-square&label=Deployment)
+![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
+![Last Commit](https://img.shields.io/github/last-commit/GokulR2003/GokulR2003.github.io?style=flat-square)
 
-First, run the development server:
+**A modern, interactive portfolio website showcasing hardware engineering, power electronics, RTL design, and Edge AI research.** Built with a futuristic "Hacker Lab" aesthetic using Next.js and animated with Framer Motion & Canvas API.
+
+🌐 **Live Website:** [https://GokulR2003.github.io](https://GokulR2003.github.io)
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+![Framework](https://img.shields.io/badge/Framework-Next.js_14-black?style=flat-square&logo=next.js)
+![Language](https://img.shields.io/badge/Language-TypeScript_5-3178C6?style=flat-square&logo=typescript)
+![Styling](https://img.shields.io/badge/Styling-Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss)
+![Animations](https://img.shields.io/badge/Animations-Framer_Motion-0055FF?style=flat-square&logo=framer)
+![Graphics](https://img.shields.io/badge/Graphics-HTML5_Canvas-E34F26?style=flat-square&logo=html5)
+![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-181717?style=flat-square&logo=github)
+
+### Core Sections
+- **Hero:** Interactive canvas circuit traces reacting to mouse movements.
+- **Research:** Edge-AI ECG classification architecture details.
+- **Hardware:** Power factor correction & synchronous buck converter designs.
+- **PCB Design:** Step-by-step interactive workflow.
+- **FPGA Viz:** Custom HTML canvas visualization of logic blocks and signal routing.
+
+---
+
+## 🔬 Featured Research: Edge-AI ECG Accelerator
+*Focus project featured in the portfolio.*
+
+![Framework](https://img.shields.io/badge/Framework-TensorFlow-FF6F00?style=flat-square&logo=tensorflow)
+![Quantized](https://img.shields.io/badge/Quantized-TensorFlow_Lite-005C8A?style=flat-square&logo=tensorflow)
+![Language](https://img.shields.io/badge/Language-Python_3.10-3776AB?style=flat-square&logo=python)
+![License](https://img.shields.io/badge/License-MIT-97CA00?style=flat-square)
+![Target](https://img.shields.io/badge/Target-RISC--V_%7C_NPU_%7C_FPGA-D23838?style=flat-square&logo=riscv&logoColor=white)
+
+![Optimization](https://img.shields.io/badge/Optimization-INT8_%7C_Pruning_%7C_Clustering-DFA300?style=flat-square)
+![hls4ml](https://img.shields.io/badge/hls4ml-Compatible-7D8287?style=flat-square)
+![Program](https://img.shields.io/badge/Program-C2S_%7C_MeitY-0078D4?style=flat-square)
+![Focus](https://img.shields.io/badge/Focus-Edge_AI_Healthcare-800080?style=flat-square)
+
+---
+
+## 🚀 Running Locally
+
+Want to run this portfolio on your own machine?
 
 ```bash
+# Clone the repository
+git clone https://github.com/GokulR2003/GokulR2003.github.io.git
+
+# Navigate to the project directory
+cd GokulR2003.github.io
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📄 License
+This portfolio design and codebase is open-sourced under the **MIT License**. Feel free to fork and use it as inspiration for your own portfolio!
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Built by [Gokul R](https://github.com/GokulR2003).*
