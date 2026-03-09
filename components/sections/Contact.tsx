@@ -104,8 +104,8 @@ export default function Contact() {
                         <a
                             key={link.label}
                             href={link.href}
-                            target={link.href.startsWith('http') ? '_blank' : undefined}
-                            rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                            target={link.href.startsWith('http') || link.href.endsWith('.pdf') ? '_blank' : undefined}
+                            rel={(link.href.startsWith('http') || link.href.endsWith('.pdf')) ? 'noopener noreferrer' : undefined}
                             style={{
                                 padding: '24px 20px',
                                 borderRadius: 14,
@@ -128,7 +128,7 @@ export default function Contact() {
                             <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: '0.85rem', color: link.color, marginBottom: 6 }}>
                                 {link.label}
                             </div>
-                            <div style={{ fontSize: '0.72rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace', wordBreak: 'break-all' }}>
+                            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', wordBreak: 'break-all' }}>
                                 {link.value}
                             </div>
                         </a>
@@ -143,7 +143,7 @@ export default function Contact() {
                     transition={{ duration: 0.5, delay: 0.3 }}
                     style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: 32 }}
                 >
-                    <p style={{ fontSize: '0.78rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace' }}>
+                    <p style={{ fontSize: '0.8rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>
                         Built with Next.js + Framer Motion · Gokul R © 2025
                     </p>
                     <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 12 }}>

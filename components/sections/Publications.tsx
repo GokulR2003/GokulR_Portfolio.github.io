@@ -39,13 +39,13 @@ export default function Publications() {
 
                     <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', marginBottom: 24 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <span style={{ fontSize: '0.8rem', color: '#4A5568' }}>Journal:</span>
+                            <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>Journal:</span>
                             <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#A78BFA', fontFamily: 'Space Grotesk, sans-serif' }}>
                                 Circuits, Systems and Signal Processing
                             </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <span style={{ fontSize: '0.8rem', color: '#4A5568' }}>Publisher:</span>
+                            <span style={{ fontSize: '0.85rem', color: '#94A3B8' }}>Publisher:</span>
                             <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#EAEAEA', fontFamily: 'Space Grotesk, sans-serif' }}>Springer</span>
                         </div>
                     </div>
@@ -67,7 +67,7 @@ export default function Publications() {
                     {/* Progress bar */}
                     <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                            <span style={{ fontSize: '0.72rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em' }}>SUBMISSION PROGRESS</span>
+                            <span style={{ fontSize: '0.8rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em' }}>SUBMISSION PROGRESS</span>
                             <span style={{ fontSize: '0.72rem', color: '#A78BFA', fontFamily: 'JetBrains Mono, monospace' }}>Under Review</span>
                         </div>
                         <div style={{ display: 'flex', gap: 6 }}>
@@ -79,7 +79,7 @@ export default function Publications() {
                                         background: i <= 2 ? '#A78BFA' : 'rgba(255,255,255,0.06)',
                                         marginBottom: 6,
                                     }} />
-                                    <div style={{ fontSize: '0.6rem', color: i <= 2 ? '#A78BFA' : '#4A5568', fontFamily: 'JetBrains Mono, monospace' }}>{step}</div>
+                                    <div style={{ fontSize: '0.65rem', color: i <= 2 ? '#A78BFA' : '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>{step}</div>
                                 </div>
                             ))}
                         </div>

@@ -182,7 +182,7 @@ export default function About() {
                                 }}>🏛️</div>
                                 <div>
                                     <div style={{ fontWeight: 600, fontSize: '0.85rem', fontFamily: 'Space Grotesk, sans-serif' }}>IIIT Tiruchirappalli</div>
-                                    <div style={{ fontSize: '0.75rem', color: '#4A5568', marginTop: 2 }}>Research Intern · Chips to Startup (C2S) — MeitY</div>
+                                    <div style={{ fontSize: '0.85rem', color: '#94A3B8', marginTop: 3 }}>Research Intern · Chips to Startup (C2S) — MeitY</div>
                                 </div>
                             </div>
                             <div className="card" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -194,7 +194,7 @@ export default function About() {
                                 }}>🎓</div>
                                 <div>
                                     <div style={{ fontWeight: 600, fontSize: '0.85rem', fontFamily: 'Space Grotesk, sans-serif' }}>SASTRA Deemed University</div>
-                                    <div style={{ fontSize: '0.75rem', color: '#4A5568', marginTop: 2 }}>B.Tech EEE · Thanjavur, India</div>
+                                    <div style={{ fontSize: '0.85rem', color: '#94A3B8', marginTop: 3 }}>B.Tech EEE · Thanjavur, India</div>
                                 </div>
                             </div>
                         </motion.div>

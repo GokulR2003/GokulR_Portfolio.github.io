@@ -112,13 +112,13 @@ export default function PowerElectronics() {
                             </div>
                             <div style={{ textAlign: 'right' }}>
                                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '2rem', fontWeight: 700, color: '#00F0FF' }}>900W</div>
-                                <div style={{ fontSize: '0.7rem', color: '#4A5568' }}>Rated Power</div>
+                                <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Rated Power</div>
                             </div>
                         </div>
 
                         {/* Waveform */}
                         <div style={{ marginBottom: 24 }}>
-                            <div style={{ fontSize: '0.7rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8, letterSpacing: '0.1em' }}>LIVE WAVEFORM SIMULATION</div>
+                            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8, letterSpacing: '0.1em' }}>LIVE WAVEFORM SIMULATION</div>
                             <AnimatedWaveform type="ac" />
                         </div>
 
@@ -133,7 +133,7 @@ export default function PowerElectronics() {
                                 ['Energy savings', '5.2W @ 230V FL'],
                             ].map(([k, v]) => (
                                 <div key={k} style={{ padding: '10px 14px', background: 'rgba(11,15,25,0.8)' }}>
-                                    <div style={{ fontSize: '0.68rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace' }}>{k}</div>
+                                    <div style={{ fontSize: '0.72rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>{k}</div>
                                     <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#EAEAEA', marginTop: 2 }}>{v}</div>
                                 </div>
                             ))}
@@ -174,13 +174,13 @@ export default function PowerElectronics() {
                             </div>
                             <div style={{ textAlign: 'right' }}>
                                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1.4rem', fontWeight: 700, color: '#FBBF24' }}>9V → 2V</div>
-                                <div style={{ fontSize: '0.7rem', color: '#4A5568' }}>Conversion</div>
+                                <div style={{ fontSize: '0.75rem', color: '#94A3B8' }}>Conversion</div>
                             </div>
                         </div>
 
                         {/* Waveform */}
                         <div style={{ marginBottom: 24 }}>
-                            <div style={{ fontSize: '0.7rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8, letterSpacing: '0.1em' }}>BUCK CONVERSION WAVEFORM</div>
+                            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 8, letterSpacing: '0.1em' }}>BUCK CONVERSION WAVEFORM</div>
                             <AnimatedWaveform type="dc" />
                         </div>
 
@@ -195,7 +195,7 @@ export default function PowerElectronics() {
                                 ['Output Ripple', '~5.23 mV'],
                             ].map(([k, v]) => (
                                 <div key={k} style={{ padding: '10px 14px', background: 'rgba(11,15,25,0.8)' }}>
-                                    <div style={{ fontSize: '0.68rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace' }}>{k}</div>
+                                    <div style={{ fontSize: '0.72rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>{k}</div>
                                     <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#EAEAEA', marginTop: 2 }}>{v}</div>
                                 </div>
                             ))}

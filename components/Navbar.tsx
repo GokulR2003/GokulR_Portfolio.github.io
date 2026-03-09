@@ -101,7 +101,7 @@ export default function Navbar() {
                         <a
                             href="/Gokul_R_Resume.pdf"
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             style={{
                                 padding: '6px 16px',
                                 borderRadius: 8,

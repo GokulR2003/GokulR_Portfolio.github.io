@@ -87,7 +87,7 @@ export default function PCBDesign() {
                                 </div>
                                 <div style={{ textAlign: 'center' }}>
                                     <div style={{ fontWeight: 600, fontSize: '0.85rem', fontFamily: 'Space Grotesk, sans-serif', color: '#EAEAEA' }}>{step.label}</div>
-                                    <div style={{ fontSize: '0.72rem', color: '#4A5568', marginTop: 4 }}>{step.sub}</div>
+                                    <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: 4 }}>{step.sub}</div>
                                 </div>
                             </motion.div>
                         ))}
@@ -113,7 +113,7 @@ export default function PCBDesign() {
                         >
                             <div style={{ fontSize: '2rem', marginBottom: 12 }}>{card.icon}</div>
                             <div style={{ fontWeight: 600, fontSize: '0.9rem', fontFamily: 'Space Grotesk, sans-serif', marginBottom: 8, color: card.color }}>{card.title}</div>
-                            <div style={{ fontSize: '0.8rem', color: '#4A5568', lineHeight: 1.6 }}>{card.desc}</div>
+                            <div style={{ fontSize: '0.85rem', color: '#94A3B8', lineHeight: 1.6 }}>{card.desc}</div>
                         </motion.div>
                     ))}
                 </div>

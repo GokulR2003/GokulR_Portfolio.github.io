@@ -100,7 +100,7 @@ export default function Skills() {
                                     <div key={skill.name}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                                             <span style={{ fontSize: '0.82rem', color: '#EAEAEA', fontWeight: 500 }}>{skill.name}</span>
-                                            <span style={{ fontSize: '0.72rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace' }}>{skill.level}%</span>
+                                            <span style={{ fontSize: '0.72rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>{skill.level}%</span>
                                         </div>
                                         <div className="skill-bar">
                                             <motion.div

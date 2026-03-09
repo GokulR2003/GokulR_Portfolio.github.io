@@ -110,7 +110,7 @@ export default function Hero() {
                         gap: 4,
                     }}
                 >
-                    <span style={{ color: '#4A5568' }}>{'> '}</span>
+                    <span style={{ color: '#94A3B8' }}>{'> '}</span>
                     <span>{displayed}</span>
                     <span className="cursor-blink" style={{ color: '#00F0FF', fontWeight: 300 }}>|</span>
                 </motion.div>
@@ -242,7 +242,7 @@ export default function Hero() {
                             }}>
                                 {stat.value}
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: '#4A5568', marginTop: 4, fontFamily: 'Inter, sans-serif' }}>
+                            <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginTop: 4, fontFamily: 'Inter, sans-serif' }}>
                                 {stat.label}
                             </div>
                         </div>
@@ -267,7 +267,7 @@ export default function Hero() {
                     zIndex: 2,
                 }}
             >
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.65rem', color: '#4A5568', letterSpacing: '0.15em' }}>SCROLL</span>
+                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: '#94A3B8', letterSpacing: '0.15em' }}>SCROLL</span>
                 <motion.div
                     animate={{ y: [0, 6, 0] }}
                     transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}

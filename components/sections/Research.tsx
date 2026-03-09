@@ -71,14 +71,14 @@ export default function Research() {
                             }}>
                                 <div className="metric-value" style={{ color: m.color, fontSize: '1.6rem' }}>{m.value}</div>
                                 <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#EAEAEA', marginTop: 6, fontFamily: 'Space Grotesk, sans-serif' }}>{m.label}</div>
-                                <div style={{ fontSize: '0.72rem', color: '#4A5568', marginTop: 4 }}>{m.sub}</div>
+                                <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: 4 }}>{m.sub}</div>
                             </div>
                         ))}
                     </div>
 
                     {/* Pipeline */}
                     <div style={{ marginBottom: 28 }}>
-                        <div style={{ fontSize: '0.8rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14, letterSpacing: '0.1em' }}>DEVELOPMENT PIPELINE</div>
+                        <div style={{ fontSize: '0.85rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14, letterSpacing: '0.1em' }}>DEVELOPMENT PIPELINE</div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
                             {['CNN Model', 'INT8 Quantize', 'Prune & Compress', 'RTL Architecture', 'FPGA Synthesis', 'ModelSim Verify'].map((step, i, arr) => (
                                 <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -102,7 +102,7 @@ export default function Research() {
 
                     {/* Tools */}
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '0.75rem', color: '#4A5568', fontFamily: 'JetBrains Mono, monospace', marginRight: 4 }}>Tools:</span>
+                        <span style={{ fontSize: '0.8rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', marginRight: 4 }}>Tools:</span>
                         {['Python', 'TensorFlow', 'Verilog', 'ModelSim', 'Quartus'].map(tool => (
                             <span key={tool} style={{
                                 padding: '2px 10px',
@@ -140,7 +140,7 @@ export default function Research() {
                         <div style={{ fontWeight: 600, fontSize: '0.9rem', fontFamily: 'Space Grotesk, sans-serif' }}>
                             &quot;Hybrid and Advanced Convolution Techniques for Highly Accurate ECG Classification&quot;
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: '#4A5568', marginTop: 4 }}>
+                        <div style={{ fontSize: '0.85rem', color: '#94A3B8', marginTop: 6 }}>
                             First Author · Circuits, Systems and Signal Processing (Springer) · Under Review
                         </div>
                     </div>

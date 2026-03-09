@@ -191,7 +191,7 @@ export default function FPGAVisualization() {
                                     <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#FBBF24' }} />
                                     <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#10B981' }} />
                                 </div>
-                                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: '#4A5568' }}>
+                                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: '#94A3B8' }}>
                                     fpga_logic_fabric.v — Quartus Simulation
                                 </span>
                             </div>

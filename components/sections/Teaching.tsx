@@ -53,11 +53,11 @@ export default function Teaching() {
                         <div style={{ display: 'flex', gap: 24, marginBottom: 24 }}>
                             <div style={{ padding: '16px 20px', background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.15)', borderRadius: 12, textAlign: 'center', flex: 1 }}>
                                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '2rem', fontWeight: 700, color: '#10B981' }}>120+</div>
-                                <div style={{ fontSize: '0.72rem', color: '#4A5568', marginTop: 4 }}>Engineering Students</div>
+                                <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: 4 }}>Engineering Students</div>
                             </div>
                             <div style={{ padding: '16px 20px', background: 'rgba(0,240,255,0.06)', border: '1px solid rgba(0,240,255,0.15)', borderRadius: 12, textAlign: 'center', flex: 1 }}>
                                 <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '2rem', fontWeight: 700, color: '#00F0FF' }}>KiCad</div>
-                                <div style={{ fontSize: '0.72rem', color: '#4A5568', marginTop: 4 }}>Tool Taught</div>
+                                <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: 4 }}>Tool Taught</div>
                             </div>
                         </div>
 
@@ -78,7 +78,7 @@ export default function Teaching() {
                         style={{ display: 'flex', flexDirection: 'column', gap: 20 }}
                     >
                         <div className="card" style={{ padding: '24px' }}>
-                            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: '#4A5568', marginBottom: 16, letterSpacing: '0.1em' }}>TOPICS COVERED</div>
+                            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.75rem', color: '#94A3B8', marginBottom: 16, letterSpacing: '0.1em' }}>TOPICS COVERED</div>
                             {[
                                 { num: '01', label: 'KiCad schematic capture fundamentals', icon: '📐' },
                                 { num: '02', label: 'Component symbol and footprint libraries', icon: '📚' },
