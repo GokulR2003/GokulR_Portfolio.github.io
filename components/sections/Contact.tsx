@@ -1,158 +1,232 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import TitleBlock from '@/components/TitleBlock';
+
+const links = [
+    { label: 'Email', value: 'gokulr200305@gmail.com', href: 'mailto:gokulr200305@gmail.com', primary: true },
+    { label: 'LinkedIn', value: 'linkedin.com/in/gokul-2005r', href: 'https://www.linkedin.com/in/gokul-2005r/' },
+    { label: 'GitHub', value: 'github.com/GokulR2003', href: 'https://github.com/GokulR2003' },
+    {
+        label: 'DOI · Sci. Reports 2026',
+        value: '10.1038/s41598-026-55382-3',
+        href: 'https://doi.org/10.1038/s41598-026-55382-3',
+    },
+];
 
 export default function Contact() {
-    const links = [
-        {
-            icon: '📧',
-            label: 'Email',
-            value: 'gokulr200305@gmail.com',
-            href: 'mailto:gokulr200305@gmail.com',
-            color: '#00F0FF',
-            bg: 'rgba(0,240,255,0.06)',
-            border: 'rgba(0,240,255,0.2)',
-        },
-        {
-            icon: '📞',
-            label: 'Phone',
-            value: '+91 9092943337',
-            href: 'tel:+919092943337',
-            color: '#10B981',
-            bg: 'rgba(16,185,129,0.06)',
-            border: 'rgba(16,185,129,0.2)',
-        },
-        {
-            icon: '🐙',
-            label: 'GitHub',
-            value: 'github.com/GokulR2003',
-            href: 'https://github.com/GokulR2003',
-            color: '#EAEAEA',
-            bg: 'rgba(255,255,255,0.04)',
-            border: 'rgba(255,255,255,0.1)',
-        },
-        {
-            icon: '💼',
-            label: 'LinkedIn',
-            value: 'linkedin.com/in/gokul-2005r/',
-            href: 'https://www.linkedin.com/in/gokul-2005r/',
-            color: '#2D9CDB',
-            bg: 'rgba(45,156,219,0.06)',
-            border: 'rgba(45,156,219,0.2)',
-        },
-        {
-            icon: '📋',
-            label: 'Resume',
-            value: 'Download Resume',
-            href: '/Gokul_R_Resume.pdf',
-            color: '#FBBF24',
-            bg: 'rgba(251,191,36,0.06)',
-            border: 'rgba(251,191,36,0.2)',
-        },
-        {
-            icon: '📄',
-            label: 'CV',
-            value: 'Download CV',
-            href: '/GokulR_CV.pdf',
-            color: '#A78BFA',
-            bg: 'rgba(167,139,250,0.06)',
-            border: 'rgba(167,139,250,0.2)',
-        },
-    ];
-
     return (
-        <section
-            id="contact"
-            style={{ padding: '120px 24px', position: 'relative', background: 'rgba(11,15,25,0.6)' }}
-        >
-            <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(0,240,255,0.2), transparent)' }} />
+        <section id="contact" className="section" style={{ paddingBottom: 60 }}>
+            <div className="container">
+                <TitleBlock number="08" title="Contact" sheet="08 / 08" />
 
-            {/* Glow effect */}
-            <div style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%,-50%)',
-                width: '40vw',
-                height: '40vw',
-                background: 'radial-gradient(circle, rgba(0,240,255,0.03) 0%, transparent 70%)',
-                pointerEvents: 'none',
-            }} />
-
-            <div style={{ maxWidth: 800, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
-                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-                    <div className="section-label" style={{ justifyContent: 'center', display: 'flex' }}>Contact</div>
-                    <div className="section-divider" style={{ margin: '0 auto 24px' }} />
-                    <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: 16, lineHeight: 1.2 }}>
-                        Let&apos;s <span className="gradient-text">Collaborate</span>
-                    </h2>
-                    <p style={{ color: '#94A3B8', fontSize: '1rem', lineHeight: 1.7, marginBottom: 56, maxWidth: 540, margin: '0 auto 56px' }}>
-                        Open to research collaborations, industry positions, and discussions about
-                        hardware systems, power electronics, and FPGA design.
-                    </p>
-                </motion.div>
-
-                {/* Contact cards */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                <motion.h2
+                    initial={{ opacity: 0, y: 14 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.1 }}
-                    style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 16, marginBottom: 56 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.6 }}
+                    style={{
+                        fontSize: 'clamp(2rem, 4.5vw, 3.4rem)',
+                        lineHeight: 1.05,
+                        letterSpacing: '-0.035em',
+                        marginBottom: 24,
+                        color: 'var(--ink)',
+                    }}
                 >
-                    {links.map(link => (
+                    Let&apos;s talk about <span style={{ color: 'var(--rust)' }}>reliable hardware.</span>
+                </motion.h2>
+
+                <motion.p
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    style={{
+                        maxWidth: 640,
+                        color: 'var(--ink-soft)',
+                        lineHeight: 1.7,
+                        fontSize: '1.05rem',
+                        marginBottom: 56,
+                    }}
+                >
+                    Whether it&apos;s fault-tolerant arithmetic, power electronics, or embedded AI
+                    deployment — I&apos;m always glad to discuss the work.
+                </motion.p>
+
+                {/* Links grid */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    style={{
+                        border: '1.5px solid var(--ink)',
+                        background: 'var(--paper)',
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                        marginBottom: 48,
+                    }}
+                    className="contact-grid"
+                >
+                    {links.map((l, i) => (
                         <a
-                            key={link.label}
-                            href={link.href}
-                            target={link.href.startsWith('http') || link.href.endsWith('.pdf') ? '_blank' : undefined}
-                            rel={(link.href.startsWith('http') || link.href.endsWith('.pdf')) ? 'noopener noreferrer' : undefined}
+                            key={l.label}
+                            href={l.href}
+                            target={l.href.startsWith('mailto:') ? undefined : '_blank'}
+                            rel={l.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                             style={{
-                                padding: '24px 20px',
-                                borderRadius: 14,
-                                background: link.bg,
-                                border: `1px solid ${link.border}`,
+                                padding: '24px 22px',
+                                borderRight: i < links.length - 1 ? '1.5px solid var(--ink)' : 'none',
                                 textDecoration: 'none',
-                                transition: 'all 0.3s',
-                                display: 'block',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: 8,
+                                transition: 'background 0.2s ease',
+                                position: 'relative',
                             }}
-                            onMouseEnter={e => {
-                                e.currentTarget.style.transform = 'translateY(-4px)';
-                                e.currentTarget.style.boxShadow = `0 12px 30px ${link.border}40`;
+                            className="contact-link"
+                            onMouseEnter={(e) => {
+                                (e.currentTarget as HTMLElement).style.background = 'var(--paper-warm)';
                             }}
-                            onMouseLeave={e => {
-                                e.currentTarget.style.transform = 'translateY(0)';
-                                e.currentTarget.style.boxShadow = 'none';
+                            onMouseLeave={(e) => {
+                                (e.currentTarget as HTMLElement).style.background = 'transparent';
                             }}
                         >
-                            <div style={{ fontSize: '2rem', marginBottom: 12 }}>{link.icon}</div>
-                            <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: '0.85rem', color: link.color, marginBottom: 6 }}>
-                                {link.label}
-                            </div>
-                            <div style={{ fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', wordBreak: 'break-all' }}>
-                                {link.value}
-                            </div>
+                            <span
+                                style={{
+                                    fontFamily: 'JetBrains Mono, monospace',
+                                    fontSize: '0.6rem',
+                                    letterSpacing: '0.18em',
+                                    color: 'var(--ink-muted)',
+                                    textTransform: 'uppercase',
+                                }}
+                            >
+                                ▸ {l.label}
+                            </span>
+                            <span
+                                style={{
+                                    fontFamily: 'Space Grotesk, sans-serif',
+                                    fontSize: l.primary ? '1.1rem' : '0.95rem',
+                                    fontWeight: l.primary ? 700 : 500,
+                                    color: l.primary ? 'var(--rust)' : 'var(--ink)',
+                                    wordBreak: 'break-all',
+                                    letterSpacing: '-0.01em',
+                                }}
+                            >
+                                {l.value}
+                            </span>
+                            <span
+                                style={{
+                                    fontFamily: 'JetBrains Mono, monospace',
+                                    fontSize: '0.7rem',
+                                    color: 'var(--ink-muted)',
+                                    marginTop: 'auto',
+                                }}
+                            >
+                                ↗ open
+                            </span>
                         </a>
                     ))}
                 </motion.div>
 
-                {/* Footer */}
+                {/* Location row */}
+                <div
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 14,
+                        flexWrap: 'wrap',
+                        marginBottom: 48,
+                    }}
+                >
+                    <span
+                        style={{
+                            fontFamily: 'JetBrains Mono, monospace',
+                            fontSize: '0.7rem',
+                            color: 'var(--ink-muted)',
+                            letterSpacing: '0.1em',
+                            textTransform: 'uppercase',
+                        }}
+                    >
+                        Location
+                    </span>
+                    <span style={{ width: 28, height: 1, background: 'var(--paper-line-strong)' }} />
+                    <span
+                        style={{
+                            fontFamily: 'Space Grotesk, sans-serif',
+                            fontWeight: 600,
+                            color: 'var(--ink)',
+                            fontSize: '0.95rem',
+                        }}
+                    >
+                        Thanjavur, Tamil Nadu · India
+                    </span>
+                </div>
+
+                {/* Footer / title block */}
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    style={{ borderTop: '1px solid rgba(255,255,255,0.04)', paddingTop: 32 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{ duration: 0.5 }}
+                    style={{
+                        marginTop: 40,
+                        borderTop: '1.5px solid var(--ink)',
+                        paddingTop: 24,
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-start',
+                        gap: 24,
+                        flexWrap: 'wrap',
+                    }}
                 >
-                    <p style={{ fontSize: '0.8rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>
-                        Built with Next.js + Framer Motion · Gokul R © 2025
-                    </p>
-                    <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 12 }}>
-                        {['Power Electronics', 'FPGA Design', 'PCB Fabrication', 'Edge-AI'].map(tag => (
-                            <span key={tag} style={{ fontSize: '0.65rem', color: '#2D4A6B', fontFamily: 'JetBrains Mono, monospace' }}>{tag}</span>
-                        ))}
+                    <div>
+                        <div
+                            style={{
+                                fontFamily: 'Space Grotesk, sans-serif',
+                                fontSize: '1.05rem',
+                                fontWeight: 700,
+                                color: 'var(--ink)',
+                                marginBottom: 4,
+                            }}
+                        >
+                            Gokul R.
+                        </div>
+                        <div
+                            style={{
+                                fontFamily: 'JetBrains Mono, monospace',
+                                fontSize: '0.62rem',
+                                color: 'var(--ink-muted)',
+                                letterSpacing: '0.1em',
+                                textTransform: 'uppercase',
+                            }}
+                        >
+                            Hardware Reliability & Embedded Systems Engineer
+                        </div>
+                    </div>
+
+                    <div
+                        style={{
+                            fontFamily: 'JetBrains Mono, monospace',
+                            fontSize: '0.6rem',
+                            color: 'var(--ink-muted)',
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            textAlign: 'right',
+                        }}
+                    >
+                        <div>Drawing No. 01 · Rev.01 · 2026</div>
+                        <div style={{ marginTop: 4 }}>Sheet 08 / 08 · End of document</div>
                     </div>
                 </motion.div>
             </div>
+
+            <style>{`
+        @media (max-width: 760px) {
+          .contact-grid > a { border-right: none !important; border-bottom: 1.5px solid var(--ink); }
+          .contact-grid > a:last-child { border-bottom: none; }
+        }
+      `}</style>
         </section>
     );
 }

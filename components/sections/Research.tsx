@@ -1,152 +1,241 @@
 'use client';
 
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import TitleBlock from '@/components/TitleBlock';
 
-const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i: number) => ({
-        opacity: 1, y: 0,
-        transition: { delay: i * 0.12, duration: 0.6 },
-    }),
-};
+const publications = [
+    {
+        n: '01',
+        status: 'Published',
+        statusColor: 'var(--rust)',
+        title:
+            'Hybrid and Advanced Convolution Techniques for Highly Accurate, Reliable and Automated ECG Classification',
+        venue: 'Scientific Reports',
+        venueDetail: 'Nature Portfolio · Q1',
+        date: 'June 2026',
+        doi: '10.1038/s41598-026-55382-3',
+        doiUrl: 'https://doi.org/10.1038/s41598-026-55382-3',
+        summary:
+            'A deep-learning framework combining dynamic kernel switching with a self-attention mechanism for ECG arrhythmia classification, evaluated on the MIT–BIH Arrhythmia database. Designed from the start for real hardware deployment — built around INT8 quantization and an FPGA-targeted inference path, not just trained for benchmark accuracy.',
+        context:
+            "Developed during a 5-month research internship at IIIT Tiruchirappalli under India's MeitY Chips-to-Startup (C2S) programme.",
+        tags: ['Deep Learning', 'CNN', 'Self-Attention', 'INT8 Quantization', 'FPGA Inference', 'Biomedical Signal Processing'],
+    },
+    {
+        n: '02',
+        status: 'Under Review',
+        statusColor: 'var(--blueprint)',
+        title:
+            'FPGA-Based Fault-Tolerant FIR/MAC Architecture with Zero-DSP Concurrent Error Detection',
+        venue: 'Elsevier journal',
+        venueDetail: 'Q2 · under review',
+        date: '2026',
+        doi: null as string | null,
+        doiUrl: null as string | null,
+        summary:
+            "A fault-tolerant FIR/MAC datapath that detects 100% of single-bit pipeline-register upsets using only adder-tree logic and cascaded comparators — deliberately avoiding DSP blocks to minimize area overhead. The coverage claim isn't just simulated optimism: it's backed by a formal argument and confirmed through a structured fault-injection campaign under stuck-at and bit-flip fault models.",
+        context:
+            'Diagnostic coverage aligns with IEC 61508 SIL-2 and ISO 26262 ASIL-B thresholds — the same standards that govern safety-critical automotive and industrial electronics.',
+        tags: ['FPGA', 'RTL Design', 'Concurrent Error Detection', 'Fault Injection', 'IEC 61508', 'ISO 26262', 'Digital Design'],
+    },
+];
 
 export default function Research() {
     return (
-        <section
-            id="research"
-            style={{ padding: '100px 24px', position: 'relative', background: 'rgba(15,22,35,0.5)' }}
-        >
-            {/* Background line */}
-            <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 1, background: 'linear-gradient(90deg, transparent, rgba(0,240,255,0.15), transparent)' }} />
+        <section id="research" className="section" style={{ background: 'rgba(236, 227, 208, 0.35)' }}>
+            <div className="container">
+                <TitleBlock number="03" title="Research & Publications" sheet="03 / 08" />
 
-            <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-                <motion.div custom={0} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-                    <div className="section-label">Research Experience</div>
-                    <div className="section-divider" />
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', marginBottom: 48, lineHeight: 1.2 }}>
-                        <span className="gradient-text">Edge-AI</span> Hardware Research
-                    </h2>
-                </motion.div>
-
-                {/* Main research card */}
+                {/* Section intro */}
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                    className="card border-pulse"
-                    style={{ padding: '40px', marginBottom: 32, position: 'relative', overflow: 'hidden' }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.5 }}
+                    style={{ maxWidth: 720, marginBottom: 64 }}
                 >
-                    {/* Top stripe */}
-                    <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: 'linear-gradient(90deg, #00F0FF, #2D9CDB, #7C3AED)' }} />
-
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
-                        <span className="badge badge-cyan">IIIT Tiruchirappalli</span>
-                        <span className="badge badge-purple">C2S Programme · MeitY</span>
-                        <span className="badge badge-blue">Edge-AI</span>
-                    </div>
-
-                    <h3 style={{ fontSize: '1.4rem', fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, marginBottom: 12, lineHeight: 1.3 }}>
-                        Edge-AI ECG Classification Hardware Accelerator
-                    </h3>
-                    <p style={{ color: '#94A3B8', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: 32, maxWidth: 720 }}>
-                        Designed and implemented a CNN-based ECG classification system targeting FPGA deployment
-                        through the entire pipeline: from model training through hardware-aware optimization
-                        to RTL implementation and FPGA synthesis.
+                    <h2
+                        style={{
+                            fontSize: 'clamp(1.7rem, 3vw, 2.4rem)',
+                            lineHeight: 1.18,
+                            letterSpacing: '-0.025em',
+                            marginBottom: 18,
+                        }}
+                    >
+                        Peer-reviewed work in deployable hardware reliability.
+                    </h2>
+                    <p style={{ color: 'var(--ink-soft)', lineHeight: 1.7, fontSize: '1rem' }}>
+                        Two papers covering the two halves of hardware-aware ML and fault-tolerant
+                        digital design. Both built from the start for the constraints of real
+                        silicon, not for benchmark optimism.
                     </p>
+                </motion.div>
 
-                    {/* Metrics grid */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 20, marginBottom: 32 }}>
-                        {[
-                            { value: '96.54%', label: 'Classification Accuracy', sub: 'MIT-BIH Arrhythmia Database', color: '#00F0FF' },
-                            { value: '0.32 MB', label: 'Compressed Model Size', sub: 'down from 1.27 MB (78% reduction)', color: '#2D9CDB' },
-                            { value: 'INT8', label: 'Quantization', sub: 'with pruning & compression', color: '#A78BFA' },
-                            { value: 'FPGA', label: 'Target Platform', sub: 'Verilog RTL implementation', color: '#FBBF24' },
-                        ].map(m => (
-                            <div key={m.label} style={{
-                                padding: '20px',
-                                background: 'rgba(11,15,25,0.6)',
-                                border: '1px solid rgba(255,255,255,0.06)',
-                                borderRadius: 12,
-                            }}>
-                                <div className="metric-value" style={{ color: m.color, fontSize: '1.6rem' }}>{m.value}</div>
-                                <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#EAEAEA', marginTop: 6, fontFamily: 'Space Grotesk, sans-serif' }}>{m.label}</div>
-                                <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: 4 }}>{m.sub}</div>
-                            </div>
-                        ))}
-                    </div>
+                {/* Publications */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+                    {publications.map((p, i) => (
+                        <motion.article
+                            key={p.n}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: '-80px' }}
+                            transition={{ duration: 0.6, delay: i * 0.1 }}
+                            style={{
+                                position: 'relative',
+                                display: 'grid',
+                                gridTemplateColumns: '140px 1fr',
+                                gap: 32,
+                                padding: '36px 36px 32px',
+                                background: 'var(--paper)',
+                                border: '1px solid var(--paper-line-strong)',
+                            }}
+                            className="pub-card"
+                        >
+                            <CornerSet />
 
-                    {/* Pipeline */}
-                    <div style={{ marginBottom: 28 }}>
-                        <div style={{ fontSize: '0.85rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', marginBottom: 14, letterSpacing: '0.1em' }}>DEVELOPMENT PIPELINE</div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-                            {['CNN Model', 'INT8 Quantize', 'Prune & Compress', 'RTL Architecture', 'FPGA Synthesis', 'ModelSim Verify'].map((step, i, arr) => (
-                                <div key={step} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                    <div style={{
-                                        padding: '6px 14px',
-                                        borderRadius: 8,
-                                        background: 'rgba(0,240,255,0.06)',
-                                        border: '1px solid rgba(0,240,255,0.15)',
-                                        fontSize: '0.78rem',
+                            {/* Left index column */}
+                            <div style={{ borderRight: '1px solid var(--paper-line-strong)', paddingRight: 24 }}>
+                                <div
+                                    style={{
                                         fontFamily: 'JetBrains Mono, monospace',
-                                        color: '#00F0FF',
-                                        whiteSpace: 'nowrap',
-                                    }}>
-                                        {step}
-                                    </div>
-                                    {i < arr.length - 1 && <span style={{ color: '#2D4A6B', fontSize: '1rem' }}>→</span>}
+                                        fontSize: '0.58rem',
+                                        letterSpacing: '0.18em',
+                                        color: 'var(--ink-muted)',
+                                        textTransform: 'uppercase',
+                                        marginBottom: 6,
+                                    }}
+                                >
+                                    Paper No.
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                                <div
+                                    style={{
+                                        fontFamily: 'Space Grotesk, sans-serif',
+                                        fontWeight: 800,
+                                        fontSize: '2.4rem',
+                                        color: 'var(--rust)',
+                                        lineHeight: 1,
+                                        marginBottom: 16,
+                                    }}
+                                >
+                                    {p.n}
+                                </div>
+                                <span
+                                    className="rev-stamp"
+                                    style={{
+                                        borderColor: p.statusColor,
+                                        color: p.statusColor,
+                                        fontSize: '0.58rem',
+                                    }}
+                                >
+                                    {p.status}
+                                </span>
+                                <div
+                                    style={{
+                                        marginTop: 24,
+                                        fontFamily: 'JetBrains Mono, monospace',
+                                        fontSize: '0.62rem',
+                                        color: 'var(--ink-muted)',
+                                        letterSpacing: '0.04em',
+                                        lineHeight: 1.5,
+                                    }}
+                                >
+                                    <div style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '0.7rem' }}>
+                                        {p.venue}
+                                    </div>
+                                    <div>{p.venueDetail}</div>
+                                    <div style={{ marginTop: 4 }}>{p.date}</div>
+                                </div>
+                            </div>
 
-                    {/* Tools */}
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '0.8rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace', marginRight: 4 }}>Tools:</span>
-                        {['Python', 'TensorFlow', 'Verilog', 'ModelSim', 'Quartus'].map(tool => (
-                            <span key={tool} style={{
-                                padding: '2px 10px',
-                                borderRadius: 6,
-                                background: 'rgba(45,156,219,0.08)',
-                                border: '1px solid rgba(45,156,219,0.2)',
-                                fontSize: '0.75rem',
-                                fontFamily: 'JetBrains Mono, monospace',
-                                color: '#2D9CDB',
-                            }}>{tool}</span>
-                        ))}
-                    </div>
-                </motion.div>
+                            {/* Right content column */}
+                            <div>
+                                <h3
+                                    style={{
+                                        fontSize: 'clamp(1.05rem, 1.6vw, 1.3rem)',
+                                        lineHeight: 1.35,
+                                        marginBottom: 16,
+                                        letterSpacing: '-0.015em',
+                                    }}
+                                >
+                                    {p.title}
+                                </h3>
 
-                {/* Paper strip */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    style={{
-                        padding: '20px 24px',
-                        background: 'rgba(124,58,237,0.06)',
-                        border: '1px solid rgba(124,58,237,0.2)',
-                        borderRadius: 12,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        flexWrap: 'wrap',
-                        gap: 16,
-                    }}
-                >
-                    <div>
-                        <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: '#A78BFA', marginBottom: 6, letterSpacing: '0.1em' }}>📄 RESEARCH OUTPUT</div>
-                        <div style={{ fontWeight: 600, fontSize: '0.9rem', fontFamily: 'Space Grotesk, sans-serif' }}>
-                            &quot;Hybrid and Advanced Convolution Techniques for Highly Accurate ECG Classification&quot;
-                        </div>
-                        <div style={{ fontSize: '0.85rem', color: '#94A3B8', marginTop: 6 }}>
-                            First Author · Circuits, Systems and Signal Processing (Springer) · Under Review
-                        </div>
-                    </div>
-                    <span className="badge badge-purple">Under Review</span>
-                </motion.div>
+                                <p
+                                    style={{
+                                        color: 'var(--ink-soft)',
+                                        lineHeight: 1.7,
+                                        marginBottom: 16,
+                                        fontSize: '0.95rem',
+                                    }}
+                                >
+                                    {p.summary}
+                                </p>
+
+                                <p
+                                    style={{
+                                        color: 'var(--ink-muted)',
+                                        lineHeight: 1.65,
+                                        marginBottom: 20,
+                                        fontSize: '0.88rem',
+                                        fontStyle: 'italic',
+                                    }}
+                                >
+                                    {p.context}
+                                </p>
+
+                                {p.doi && (
+                                    <a
+                                        href={p.doiUrl!}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: 8,
+                                            fontFamily: 'JetBrains Mono, monospace',
+                                            fontSize: '0.72rem',
+                                            color: 'var(--rust)',
+                                            borderBottom: '1px solid var(--rust)',
+                                            paddingBottom: 2,
+                                            textDecoration: 'none',
+                                            marginBottom: 20,
+                                            letterSpacing: '0.03em',
+                                        }}
+                                    >
+                                        <span style={{ color: 'var(--ink-muted)' }}>DOI:</span> {p.doi} ↗
+                                    </a>
+                                )}
+
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                                    {p.tags.map((t) => (
+                                        <span key={t} className="tag">
+                                            {t}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.article>
+                    ))}
+                </div>
             </div>
+
+            <style>{`
+        @media (max-width: 760px) {
+          .pub-card { grid-template-columns: 1fr !important; gap: 24px !important; padding: 28px 24px !important; }
+          .pub-card > div:first-of-type { border-right: none !important; padding-right: 0 !important; border-bottom: 1px solid var(--paper-line-strong); padding-bottom: 16px !important; }
+        }
+      `}</style>
         </section>
+    );
+}
+
+function CornerSet() {
+    return (
+        <>
+            <div style={{ position: 'absolute', top: -1, left: -1, width: 14, height: 14, borderTop: '2px solid var(--ink)', borderLeft: '2px solid var(--ink)' }} />
+            <div style={{ position: 'absolute', top: -1, right: -1, width: 14, height: 14, borderTop: '2px solid var(--ink)', borderRight: '2px solid var(--ink)' }} />
+            <div style={{ position: 'absolute', bottom: -1, left: -1, width: 14, height: 14, borderBottom: '2px solid var(--ink)', borderLeft: '2px solid var(--ink)' }} />
+            <div style={{ position: 'absolute', bottom: -1, right: -1, width: 14, height: 14, borderBottom: '2px solid var(--ink)', borderRight: '2px solid var(--ink)' }} />
+        </>
     );
 }

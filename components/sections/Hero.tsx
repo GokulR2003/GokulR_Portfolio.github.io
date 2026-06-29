@@ -1,260 +1,256 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import DatapathHero from '@/components/DatapathHero';
+import { asset } from '@/lib/asset';
 
-const words = ['Hardware Systems Engineer', 'Power Electronics', 'FPGA Designer', 'Edge-AI Researcher'];
+const stats = [
+    { v: '1', label: 'Q1 publication', sub: 'Scientific Reports · Nature Portfolio' },
+    { v: '1', label: 'Paper under review', sub: 'Elsevier journal · Q2' },
+    { v: '5 mo', label: 'Government research internship', sub: 'MeitY C2S · IIIT Tiruchirappalli' },
+    { v: '1st', label: 'Place · RTL Hackathon', sub: 'ChipIn @ SASTRA · 60+ participants', accent: true },
+];
 
 export default function Hero() {
-    const [wordIdx, setWordIdx] = useState(0);
-    const [displayed, setDisplayed] = useState('');
-    const [deleting, setDeleting] = useState(false);
-    const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-    useEffect(() => {
-        const current = words[wordIdx];
-        if (!deleting && displayed.length < current.length) {
-            timeoutRef.current = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 60);
-        } else if (!deleting && displayed.length === current.length) {
-            timeoutRef.current = setTimeout(() => setDeleting(true), 2200);
-        } else if (deleting && displayed.length > 0) {
-            timeoutRef.current = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
-        } else if (deleting && displayed.length === 0) {
-            setDeleting(false);
-            setWordIdx(i => (i + 1) % words.length);
-        }
-        return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
-    }, [displayed, deleting, wordIdx]);
-
     return (
         <section
             id="hero"
             style={{
-                minHeight: '100vh',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
                 position: 'relative',
-                padding: '0 24px',
+                minHeight: '100vh',
+                padding: '140px 24px 80px',
                 overflow: 'hidden',
             }}
-            className="hero-gradient"
         >
-            {/* Grid overlay */}
-            <div style={{
-                position: 'absolute',
-                inset: 0,
-                backgroundImage: `
-          linear-gradient(rgba(45,156,219,0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(45,156,219,0.04) 1px, transparent 1px)`,
-                backgroundSize: '60px 60px',
-                pointerEvents: 'none',
-            }} />
-
-            {/* Radial glow */}
-            <div style={{
-                position: 'absolute',
-                top: '30%',
-                left: '50%',
-                transform: 'translate(-50%,-50%)',
-                width: '60vw',
-                height: '60vw',
-                background: 'radial-gradient(circle, rgba(0,240,255,0.04) 0%, transparent 70%)',
-                pointerEvents: 'none',
-            }} />
-
-            <div style={{ maxWidth: 900, width: '100%', position: 'relative', zIndex: 2 }}>
-                {/* Status badge */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2, duration: 0.6 }}
-                    style={{ marginBottom: 24 }}
-                >
-                    <span className="badge badge-cyan" style={{ fontSize: '0.72rem' }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00F0FF', display: 'inline-block', animation: 'glowPulse 2s infinite' }} />
-                        Available for Research Collaborations
-                    </span>
-                </motion.div>
-
-                {/* Name */}
-                <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3, duration: 0.7 }}
-                    style={{
-                        fontSize: 'clamp(2.8rem, 7vw, 5rem)',
-                        fontWeight: 800,
-                        lineHeight: 1.1,
-                        marginBottom: 16,
-                        letterSpacing: '-0.03em',
-                    }}
-                >
-                    Gokul{' '}
-                    <span className="gradient-text">R</span>
-                </motion.h1>
-
-                {/* Typewriter */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5, duration: 0.5 }}
-                    style={{
-                        fontFamily: 'JetBrains Mono, monospace',
-                        fontSize: 'clamp(1rem, 2.5vw, 1.4rem)',
-                        color: '#2D9CDB',
-                        marginBottom: 24,
-                        height: '2em',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 4,
-                    }}
-                >
-                    <span style={{ color: '#94A3B8' }}>{'> '}</span>
-                    <span>{displayed}</span>
-                    <span className="cursor-blink" style={{ color: '#00F0FF', fontWeight: 300 }}>|</span>
-                </motion.div>
-
-                {/* Subtitle */}
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.6, duration: 0.6 }}
-                    style={{
-                        fontSize: 'clamp(1rem, 2vw, 1.15rem)',
-                        color: '#94A3B8',
-                        maxWidth: 560,
-                        lineHeight: 1.7,
-                        marginBottom: 40,
-                    }}
-                >
-                    Designing hardware systems from{' '}
-                    <span style={{ color: '#EAEAEA', fontWeight: 500 }}>RTL architecture</span> to{' '}
-                    <span style={{ color: '#EAEAEA', fontWeight: 500 }}>PCB implementation</span>.
-                    Bridging the gap between silicon and systems.
-                </motion.p>
-
-                {/* CTA Buttons */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.75, duration: 0.6 }}
-                    style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}
-                >
-                    <a
-                        href="#research"
-                        onClick={e => { e.preventDefault(); document.querySelector('#research')?.scrollIntoView({ behavior: 'smooth' }); }}
-                        style={{
-                            padding: '14px 28px',
-                            borderRadius: 12,
-                            background: 'linear-gradient(135deg, #00F0FF, #2D9CDB)',
-                            color: '#0B0F19',
-                            fontWeight: 700,
-                            fontSize: '0.9rem',
-                            textDecoration: 'none',
-                            fontFamily: 'Space Grotesk, sans-serif',
-                            transition: 'all 0.3s',
-                            boxShadow: '0 4px 20px rgba(0,240,255,0.25)',
-                        }}
-                        onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 6px 30px rgba(0,240,255,0.4)')}
-                        onMouseLeave={e => (e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,240,255,0.25)')}
+            <div
+                style={{
+                    maxWidth: 1280,
+                    margin: '0 auto',
+                    display: 'grid',
+                    gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 0.95fr)',
+                    gap: 64,
+                    alignItems: 'center',
+                    position: 'relative',
+                    zIndex: 2,
+                }}
+                className="hero-grid"
+            >
+                {/* LEFT — copy column */}
+                <div>
+                    {/* Status row */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.15, duration: 0.5 }}
+                        style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 32, flexWrap: 'wrap' }}
                     >
-                        View Research ↓
-                    </a>
+                        <span
+                            style={{
+                                fontFamily: 'JetBrains Mono, monospace',
+                                fontSize: '0.65rem',
+                                letterSpacing: '0.18em',
+                                color: 'var(--rust)',
+                                fontWeight: 600,
+                                textTransform: 'uppercase',
+                            }}
+                        >
+                            ▸ Drawing No. 01 / Hero
+                        </span>
+                        <span style={{ width: 24, height: 1, background: 'var(--paper-line-strong)' }} />
+                        <span className="rev-stamp" style={{ fontSize: '0.6rem' }}>
+                            REV.01 · 2026
+                        </span>
+                    </motion.div>
 
-                    <a
-                        href="https://github.com/GokulR2003"
-                        target="_blank"
-                        rel="noreferrer"
+                    {/* Headline */}
+                    <motion.h1
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.25, duration: 0.7 }}
                         style={{
-                            padding: '14px 28px',
-                            borderRadius: 12,
-                            border: '1px solid rgba(45,156,219,0.3)',
-                            background: 'rgba(45,156,219,0.06)',
-                            color: '#2D9CDB',
-                            fontWeight: 600,
-                            fontSize: '0.9rem',
-                            textDecoration: 'none',
-                            fontFamily: 'Space Grotesk, sans-serif',
-                            transition: 'all 0.3s',
-                        }}
-                        onMouseEnter={e => {
-                            e.currentTarget.style.background = 'rgba(45,156,219,0.12)';
-                            e.currentTarget.style.borderColor = 'rgba(45,156,219,0.6)';
-                        }}
-                        onMouseLeave={e => {
-                            e.currentTarget.style.background = 'rgba(45,156,219,0.06)';
-                            e.currentTarget.style.borderColor = 'rgba(45,156,219,0.3)';
+                            fontSize: 'clamp(2.2rem, 5vw, 3.6rem)',
+                            fontWeight: 800,
+                            lineHeight: 1.08,
+                            marginBottom: 28,
+                            letterSpacing: '-0.035em',
+                            color: 'var(--ink)',
                         }}
                     >
-                        GitHub↗
-                    </a>
+                        Building hardware whose{' '}
+                        <span
+                            style={{
+                                position: 'relative',
+                                display: 'inline-block',
+                                color: 'var(--rust)',
+                            }}
+                        >
+                            arithmetic
+                            <svg
+                                viewBox="0 0 200 12"
+                                preserveAspectRatio="none"
+                                style={{
+                                    position: 'absolute',
+                                    left: 0,
+                                    right: 0,
+                                    bottom: -6,
+                                    width: '100%',
+                                    height: 10,
+                                }}
+                            >
+                                <motion.path
+                                    d="M 2 6 Q 50 0, 100 6 T 198 6"
+                                    fill="none"
+                                    stroke="var(--rust)"
+                                    strokeWidth="1.6"
+                                    initial={{ pathLength: 0 }}
+                                    animate={{ pathLength: 1 }}
+                                    transition={{ delay: 1, duration: 0.7 }}
+                                />
+                            </svg>
+                        </span>{' '}
+                        is as trustworthy as the silicon it switches.
+                    </motion.h1>
 
-                    <a
-                        href="https://www.linkedin.com/in/gokul-2005r/"
-                        target="_blank"
-                        rel="noreferrer"
+                    {/* Subhead */}
+                    <motion.p
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.45, duration: 0.6 }}
                         style={{
-                            padding: '14px 28px',
-                            borderRadius: 12,
-                            border: '1px solid rgba(0,240,255,0.2)',
-                            background: 'rgba(0,240,255,0.04)',
-                            color: '#94A3B8',
-                            fontWeight: 600,
-                            fontSize: '0.9rem',
-                            textDecoration: 'none',
-                            fontFamily: 'Space Grotesk, sans-serif',
-                            transition: 'all 0.3s',
-                        }}
-                        onMouseEnter={e => {
-                            e.currentTarget.style.color = '#00F0FF';
-                            e.currentTarget.style.borderColor = 'rgba(0,240,255,0.4)';
-                        }}
-                        onMouseLeave={e => {
-                            e.currentTarget.style.color = '#94A3B8';
-                            e.currentTarget.style.borderColor = 'rgba(0,240,255,0.2)';
+                            fontSize: 'clamp(0.98rem, 1.4vw, 1.1rem)',
+                            color: 'var(--ink-soft)',
+                            maxWidth: 540,
+                            lineHeight: 1.65,
+                            marginBottom: 40,
                         }}
                     >
-                        LinkedIn↗
-                    </a>
-                </motion.div>
+                        I design and verify fault-tolerant digital systems — from FPGA-based
+                        error-detecting datapaths to power converters that survive 220V mains.
+                        Final-year EEE student, published researcher, and aspiring Master&apos;s
+                        candidate in IC design and embedded reliability.
+                    </motion.p>
 
-                {/* Stats row */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1, duration: 0.6 }}
-                    style={{ display: 'flex', gap: 40, marginTop: 64, flexWrap: 'wrap' }}
-                >
-                    {[
-                        { value: '96.54%', label: 'ECG Classification Accuracy' },
-                        { value: '900W', label: 'PFC Converter Power' },
-                        { value: '120+', label: 'Students Taught' },
-                        { value: '1st', label: 'RTL Hackathon Place' },
-                    ].map(stat => (
-                        <div key={stat.label}>
-                            <div style={{
-                                fontFamily: 'Space Grotesk, sans-serif',
-                                fontSize: '1.6rem',
-                                fontWeight: 700,
-                                color: '#00F0FF',
-                                lineHeight: 1.2,
-                            }}>
-                                {stat.value}
+                    {/* CTAs */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6, duration: 0.5 }}
+                        style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 56 }}
+                    >
+                        <a href="#projects" onClick={(e) => { e.preventDefault(); document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn">
+                            View Projects →
+                        </a>
+                        <a href="#research" onClick={(e) => { e.preventDefault(); document.querySelector('#research')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn btn-outline">
+                            Read Research
+                        </a>
+                        <a href={asset('/Gokul_R_Resume.pdf')} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                            Download CV ↓
+                        </a>
+                    </motion.div>
+
+                    {/* Stats — title-block style */}
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.85, duration: 0.6 }}
+                        style={{
+                            border: '1.5px solid var(--ink)',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(4, 1fr)',
+                            background: 'var(--paper)',
+                            maxWidth: 640,
+                        }}
+                        className="hero-stats"
+                    >
+                        {stats.map((s, i) => (
+                            <div
+                                key={i}
+                                style={{
+                                    padding: '14px 12px',
+                                    borderRight: i < stats.length - 1 ? '1.5px solid var(--ink)' : 'none',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: 4,
+                                    minWidth: 0,
+                                }}
+                            >
+                                <span
+                                    style={{
+                                        fontFamily: 'JetBrains Mono, monospace',
+                                        fontSize: '0.55rem',
+                                        letterSpacing: '0.12em',
+                                        color: 'var(--ink-muted)',
+                                        textTransform: 'uppercase',
+                                    }}
+                                >
+                                    No. 0{i + 1}
+                                </span>
+                                <span
+                                    style={{
+                                        fontFamily: 'Space Grotesk, sans-serif',
+                                        fontWeight: 700,
+                                        fontSize: '1.5rem',
+                                        color: s.accent ? 'var(--rust)' : 'var(--ink)',
+                                        lineHeight: 1,
+                                    }}
+                                >
+                                    {s.v}
+                                </span>
+                                <span
+                                    style={{
+                                        fontFamily: 'JetBrains Mono, monospace',
+                                        fontSize: '0.62rem',
+                                        color: 'var(--ink-soft)',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.06em',
+                                        marginTop: 2,
+                                    }}
+                                >
+                                    {s.label}
+                                </span>
+                                <span
+                                    style={{
+                                        fontFamily: 'Inter, sans-serif',
+                                        fontSize: '0.7rem',
+                                        color: 'var(--ink-muted)',
+                                        lineHeight: 1.3,
+                                    }}
+                                >
+                                    {s.sub}
+                                </span>
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginTop: 4, fontFamily: 'Inter, sans-serif' }}>
-                                {stat.label}
-                            </div>
-                        </div>
-                    ))}
+                        ))}
+                    </motion.div>
+                </div>
+
+                {/* RIGHT — schematic */}
+                <motion.div
+                    initial={{ opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5, duration: 0.8, ease: 'easeOut' }}
+                    style={{
+                        position: 'relative',
+                        padding: '24px 28px',
+                        background: 'rgba(242, 235, 220, 0.5)',
+                        border: '1px solid var(--paper-line-strong)',
+                    }}
+                    className="hero-schematic"
+                >
+                    {/* Corners */}
+                    <div style={{ position: 'absolute', top: -1, left: -1, width: 16, height: 16, borderTop: '2px solid var(--ink)', borderLeft: '2px solid var(--ink)' }} />
+                    <div style={{ position: 'absolute', top: -1, right: -1, width: 16, height: 16, borderTop: '2px solid var(--ink)', borderRight: '2px solid var(--ink)' }} />
+                    <div style={{ position: 'absolute', bottom: -1, left: -1, width: 16, height: 16, borderBottom: '2px solid var(--ink)', borderLeft: '2px solid var(--ink)' }} />
+                    <div style={{ position: 'absolute', bottom: -1, right: -1, width: 16, height: 16, borderBottom: '2px solid var(--ink)', borderRight: '2px solid var(--ink)' }} />
+
+                    <DatapathHero />
                 </motion.div>
             </div>
 
-            {/* Scroll indicator */}
+            {/* Scroll cue */}
             <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 1.4, duration: 0.5 }}
+                transition={{ delay: 1.4, duration: 0.6 }}
                 style={{
                     position: 'absolute',
                     bottom: 32,
@@ -267,13 +263,33 @@ export default function Hero() {
                     zIndex: 2,
                 }}
             >
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.7rem', color: '#94A3B8', letterSpacing: '0.15em' }}>SCROLL</span>
+                <span
+                    style={{
+                        fontFamily: 'JetBrains Mono, monospace',
+                        fontSize: '0.6rem',
+                        letterSpacing: '0.25em',
+                        color: 'var(--ink-muted)',
+                        textTransform: 'uppercase',
+                    }}
+                >
+                    Scroll · Sheet 02
+                </span>
                 <motion.div
                     animate={{ y: [0, 6, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-                    style={{ width: 1.5, height: 30, background: 'linear-gradient(180deg, #00F0FF, transparent)' }}
+                    transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+                    style={{ width: 1, height: 28, background: 'linear-gradient(180deg, var(--ink), transparent)' }}
                 />
             </motion.div>
+
+            <style>{`
+        @media (max-width: 900px) {
+          .hero-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
+          .hero-schematic { order: -1; }
+          .hero-stats { grid-template-columns: repeat(2, 1fr) !important; }
+          .hero-stats > div:nth-child(2) { border-right: none !important; }
+          .hero-stats > div:nth-child(1), .hero-stats > div:nth-child(2) { border-bottom: 1.5px solid var(--ink); }
+        }
+      `}</style>
         </section>
     );
 }

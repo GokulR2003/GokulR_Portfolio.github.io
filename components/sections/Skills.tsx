@@ -1,127 +1,172 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import TitleBlock from '@/components/TitleBlock';
 
-const skillGroups = [
+type SkillGroup = {
+    code: string;
+    title: string;
+    items: string[];
+};
+
+const groups: SkillGroup[] = [
     {
-        category: 'Power Electronics',
-        icon: '⚡',
-        color: '#FBBF24',
-        colorBg: 'rgba(251,191,36,0.08)',
-        skills: [
-            { name: 'AC-DC Converters', level: 92 },
-            { name: 'DC-DC Converters', level: 90 },
-            { name: 'PFC Systems', level: 88 },
-            { name: 'Gate Driver Design', level: 80 },
-        ],
+        code: 'A',
+        title: 'HDL & RTL',
+        items: ['Verilog', 'VHDL', 'RTL design', 'Logic minimization (Quine–McCluskey)', 'Testbench design & verification', 'Fault-injection methodology'],
     },
     {
-        category: 'Digital Hardware',
-        icon: '🔲',
-        color: '#00F0FF',
-        colorBg: 'rgba(0,240,255,0.08)',
-        skills: [
-            { name: 'Verilog HDL', level: 90 },
-            { name: 'RTL Design', level: 88 },
-            { name: 'FPGA Simulation', level: 85 },
-            { name: 'ModelSim', level: 82 },
-        ],
+        code: 'B',
+        title: 'EDA & FPGA Tools',
+        items: ['Xilinx Vivado', 'Intel Quartus Prime', 'ModelSim', 'KiCad (schematic + PCB)', 'Altium Designer (schematic)', 'LTspice'],
     },
     {
-        category: 'Embedded Systems',
-        icon: '🖥️',
-        color: '#2D9CDB',
-        colorBg: 'rgba(45,156,219,0.08)',
-        skills: [
-            { name: 'TI C2000 MCU', level: 88 },
-            { name: 'PWM Control', level: 90 },
-            { name: 'ADC Feedback', level: 87 },
-            { name: 'Embedded C', level: 84 },
-        ],
+        code: 'C',
+        title: 'Embedded & Power Electronics',
+        items: ['TI C2000 F28004x', 'STM32 / STM32CubeIDE', 'Embedded C / firmware', 'PWM control', 'Average-current-mode control', 'Protection circuits', 'PCB bring-up & characterization'],
     },
     {
-        category: 'Hardware Dev',
-        icon: '🛠️',
-        color: '#A78BFA',
-        colorBg: 'rgba(167,139,250,0.08)',
-        skills: [
-            { name: 'KiCad PCB Design', level: 92 },
-            { name: 'SMD Soldering', level: 88 },
-            { name: 'Oscilloscope Validation', level: 90 },
-            { name: 'TensorFlow / ML', level: 78 },
-        ],
+        code: 'D',
+        title: 'AI / Hardware-Aware ML',
+        items: ['CNNs', 'Self-attention mechanisms', 'INT8 quantization', 'FPGA-targeted inference', 'Model → RTL conversion'],
+    },
+    {
+        code: 'E',
+        title: 'Programming & Tooling',
+        items: ['C', 'C++', 'Python', 'MATLAB / Simulink', 'Jinja2 templating', 'JSON-driven tooling'],
+    },
+    {
+        code: 'F',
+        title: 'Standards Exposure',
+        items: ['IEC 61508 (SIL)', 'ISO 26262 (ASIL)', 'IEC 61000-3-2 (harmonics)', 'IEC 60950 (creepage/clearance)', 'IPC-A-610'],
     },
 ];
 
 export default function Skills() {
     return (
-        <section
-            id="skills"
-            style={{ padding: '100px 24px', position: 'relative' }}
-        >
-            <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-                    <div className="section-label">Technical Skills</div>
-                    <div className="section-divider" />
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', marginBottom: 48, lineHeight: 1.2 }}>
-                        Hardware <span className="gradient-text">Expertise</span>
-                    </h2>
-                </motion.div>
+        <section id="skills" className="section">
+            <div className="container">
+                <TitleBlock number="06" title="Skills" sheet="06 / 08" />
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 24 }}>
-                    {skillGroups.map((group, gi) => (
+                <motion.h2
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.5 }}
+                    style={{
+                        fontSize: 'clamp(1.7rem, 3vw, 2.4rem)',
+                        lineHeight: 1.18,
+                        letterSpacing: '-0.025em',
+                        maxWidth: 720,
+                        marginBottom: 48,
+                    }}
+                >
+                    Tools and methods, ordered by how often they end up in actual hardware.
+                </motion.h2>
+
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                        gap: 0,
+                        border: '1.5px solid var(--ink)',
+                        background: 'var(--paper)',
+                    }}
+                    className="skills-grid"
+                >
+                    {groups.map((g, i) => (
                         <motion.div
-                            key={group.category}
-                            initial={{ opacity: 0, y: 30 }}
+                            key={g.code}
+                            initial={{ opacity: 0, y: 12 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: gi * 0.1, duration: 0.6 }}
-                            className="card"
-                            style={{ padding: '28px' }}
+                            viewport={{ once: true, margin: '-80px' }}
+                            transition={{ duration: 0.45, delay: i * 0.06 }}
+                            style={{
+                                padding: '28px 24px',
+                                borderRight: '1.5px solid var(--ink)',
+                                borderBottom: '1.5px solid var(--ink)',
+                                position: 'relative',
+                            }}
+                            className="skill-cell"
                         >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
-                                <div style={{
-                                    width: 44, height: 44,
-                                    borderRadius: 12,
-                                    background: group.colorBg,
-                                    border: `1px solid ${group.color}30`,
-                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    fontSize: '1.4rem',
-                                }}>
-                                    {group.icon}
-                                </div>
-                                <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 700, fontSize: '0.95rem', color: group.color }}>
-                                    {group.category}
+                            <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 18 }}>
+                                <span
+                                    style={{
+                                        fontFamily: 'Space Grotesk, sans-serif',
+                                        fontWeight: 800,
+                                        fontSize: '1.6rem',
+                                        color: 'var(--rust)',
+                                        lineHeight: 1,
+                                    }}
+                                >
+                                    {g.code}
+                                </span>
+                                <div>
+                                    <div
+                                        style={{
+                                            fontFamily: 'JetBrains Mono, monospace',
+                                            fontSize: '0.6rem',
+                                            letterSpacing: '0.15em',
+                                            color: 'var(--ink-muted)',
+                                            textTransform: 'uppercase',
+                                            marginBottom: 2,
+                                        }}
+                                    >
+                                        Group {g.code}
+                                    </div>
+                                    <h3
+                                        style={{
+                                            fontSize: '1rem',
+                                            color: 'var(--ink)',
+                                            lineHeight: 1.2,
+                                        }}
+                                    >
+                                        {g.title}
+                                    </h3>
                                 </div>
                             </div>
 
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                                {group.skills.map((skill, si) => (
-                                    <div key={skill.name}>
-                                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                                            <span style={{ fontSize: '0.82rem', color: '#EAEAEA', fontWeight: 500 }}>{skill.name}</span>
-                                            <span style={{ fontSize: '0.72rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>{skill.level}%</span>
-                                        </div>
-                                        <div className="skill-bar">
-                                            <motion.div
-                                                className="skill-fill"
-                                                initial={{ width: 0 }}
-                                                whileInView={{ width: `${skill.level}%` }}
-                                                viewport={{ once: true }}
-                                                transition={{ delay: gi * 0.1 + si * 0.08, duration: 1, ease: 'easeOut' }}
-                                                style={{
-                                                    background: `linear-gradient(90deg, ${group.color}, ${group.color}99)`,
-                                                    boxShadow: `0 0 8px ${group.color}40`,
-                                                }}
-                                            />
-                                        </div>
-                                    </div>
+                            <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                                {g.items.map((item) => (
+                                    <li
+                                        key={item}
+                                        style={{
+                                            display: 'flex',
+                                            gap: 10,
+                                            alignItems: 'center',
+                                            fontFamily: 'Inter, sans-serif',
+                                            fontSize: '0.88rem',
+                                            color: 'var(--ink-soft)',
+                                        }}
+                                    >
+                                        <span
+                                            style={{
+                                                width: 6,
+                                                height: 6,
+                                                background: 'var(--ink)',
+                                                opacity: 0.5,
+                                                flexShrink: 0,
+                                            }}
+                                        />
+                                        <span>{item}</span>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </motion.div>
                     ))}
                 </div>
             </div>
+
+            <style>{`
+        .skills-grid > .skill-cell:nth-child(3n) { border-right: none; }
+        @media (max-width: 900px) {
+          .skills-grid > .skill-cell { border-right: 1.5px solid var(--ink) !important; }
+          .skills-grid > .skill-cell:nth-child(2n) { border-right: none !important; }
+        }
+        @media (max-width: 560px) {
+          .skills-grid > .skill-cell { border-right: none !important; }
+        }
+      `}</style>
         </section>
     );
 }

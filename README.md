@@ -1,72 +1,70 @@
-# Gokul R — Hardware Systems & Edge AI Portfolio 🚀
+# Gokul R. — Portfolio
 
-![Deployment Status](https://img.shields.io/github/deployments/GokulR2003/GokulR2003.github.io/github-pages?style=flat-square&label=Deployment)
-![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)
-![Last Commit](https://img.shields.io/github/last-commit/GokulR2003/GokulR2003.github.io?style=flat-square)
+Personal portfolio site for **Gokul R.**, Hardware Reliability & Embedded Systems Engineer.
 
-**A modern, interactive portfolio website showcasing hardware engineering, power electronics, RTL design, and Edge AI research.** Built with a futuristic "Hacker Lab" aesthetic using Next.js and animated with Framer Motion & Canvas API.
+> Building hardware whose arithmetic is as trustworthy as the silicon it switches.
 
-🌐 **Live Website:** [https://GokulR2003.github.io](https://GokulR2003.github.io)
+**Live site:** https://gokulr2003.github.io/GokulR_Portfolio.github.io/
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## Highlights
 
-![Framework](https://img.shields.io/badge/Framework-Next.js_14-black?style=flat-square&logo=next.js)
-![Language](https://img.shields.io/badge/Language-TypeScript_5-3178C6?style=flat-square&logo=typescript)
-![Styling](https://img.shields.io/badge/Styling-Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss)
-![Animations](https://img.shields.io/badge/Animations-Framer_Motion-0055FF?style=flat-square&logo=framer)
-![Graphics](https://img.shields.io/badge/Graphics-HTML5_Canvas-E34F26?style=flat-square&logo=html5)
-![Hosting](https://img.shields.io/badge/Hosting-GitHub_Pages-181717?style=flat-square&logo=github)
+- **FPGA / RTL · Fault Tolerance** — Zero-DSP concurrent error detection FIR/MAC datapath (manuscript under review, Elsevier)
+- **Edge AI** — INT8-quantized CNN for ECG classification, published in *Scientific Reports* (Nature Portfolio, Q1). DOI: [10.1038/s41598-026-55382-3](https://doi.org/10.1038/s41598-026-55382-3)
+- **Power electronics** — CCM Boost PFC (220V AC → 400V DC), synchronous buck converter with embedded protection logic
+- **Tooling** — JSON → Verilog/VHDL generator (94.5% dev-time reduction in a 45-student classroom trial)
 
-### Core Sections
-- **Hero:** Interactive canvas circuit traces reacting to mouse movements.
-- **Research:** Edge-AI ECG classification architecture details.
-- **Hardware:** Power factor correction & synchronous buck converter designs.
-- **PCB Design:** Step-by-step interactive workflow.
-- **FPGA Viz:** Custom HTML canvas visualization of logic blocks and signal routing.
+## Tech stack
 
----
+- [Next.js 16](https://nextjs.org/) (Turbopack, static export)
+- React 19, TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/) for animation
+- Deployed via GitHub Pages + GitHub Actions
 
-## 🔬 Featured Research: Edge-AI ECG Accelerator
-*Focus project featured in the portfolio.*
-
-![Framework](https://img.shields.io/badge/Framework-TensorFlow-FF6F00?style=flat-square&logo=tensorflow)
-![Quantized](https://img.shields.io/badge/Quantized-TensorFlow_Lite-005C8A?style=flat-square&logo=tensorflow)
-![Language](https://img.shields.io/badge/Language-Python_3.10-3776AB?style=flat-square&logo=python)
-![License](https://img.shields.io/badge/License-MIT-97CA00?style=flat-square)
-![Target](https://img.shields.io/badge/Target-RISC--V_%7C_NPU_%7C_FPGA-D23838?style=flat-square&logo=riscv&logoColor=white)
-
-![Optimization](https://img.shields.io/badge/Optimization-INT8_%7C_Pruning_%7C_Clustering-DFA300?style=flat-square)
-![hls4ml](https://img.shields.io/badge/hls4ml-Compatible-7D8287?style=flat-square)
-![Program](https://img.shields.io/badge/Program-C2S_%7C_MeitY-0078D4?style=flat-square)
-![Focus](https://img.shields.io/badge/Focus-Edge_AI_Healthcare-800080?style=flat-square)
-
----
-
-## 🚀 Running Locally
-
-Want to run this portfolio on your own machine?
+## Local development
 
 ```bash
-# Clone the repository
-git clone https://github.com/GokulR2003/GokulR2003.github.io.git
-
-# Navigate to the project directory
-cd GokulR2003.github.io
-
-# Install dependencies
 npm install
-
-# Start the development server
 npm run dev
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Production build
 
----
+```bash
+npm run build      # static export to ./out/
+```
 
-## 📄 License
-This portfolio design and codebase is open-sourced under the **MIT License**. Feel free to fork and use it as inspiration for your own portfolio!
+The deploy workflow at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes to GitHub Pages on every push to `main`.
 
-*Built by [Gokul R](https://github.com/GokulR2003).*
+## Project structure
+
+```
+app/                              Next.js App Router entry, layout, global styles
+components/
+  Navbar.tsx
+  BlueprintGrid.tsx               Page background (graph paper + grain + corner crosshairs)
+  TitleBlock.tsx                  CAD-style section headers
+  Panel.tsx                       Corner-bracketed content frames
+  DatapathHero.tsx                Hero animation: FIR/MAC datapath with fault injection
+  DatapathInteractive.tsx         Project 1: hover-to-inspect block diagram
+  sections/
+    Hero.tsx
+    About.tsx
+    Research.tsx
+    Projects.tsx
+    Experience.tsx
+    Skills.tsx
+    Currently.tsx
+    Contact.tsx
+lib/asset.ts                      Helper to prefix /public asset URLs with basePath
+public/                           Static assets (CV PDF, profile photo)
+```
+
+## Contact
+
+- Email: gokulr200305@gmail.com
+- LinkedIn: [linkedin.com/in/gokul-2005r](https://www.linkedin.com/in/gokul-2005r/)
+- GitHub: [github.com/GokulR2003](https://github.com/GokulR2003)

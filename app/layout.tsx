@@ -2,13 +2,29 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Gokul R — Hardware Systems Engineer | FPGA | Power Electronics",
-  description: "Portfolio of Gokul R, an Electrical & Electronics Engineering researcher specializing in hardware systems, power electronics, FPGA design, and Edge-AI at SASTRA University.",
-  keywords: ["hardware engineering", "FPGA", "power electronics", "RTL design", "PCB design", "Edge AI", "Gokul R", "SASTRA"],
-  authors: [{ name: "Gokul R" }],
+  title: "Gokul R. — Hardware Reliability & Embedded Systems Engineer",
+  description:
+    "Gokul R. | FPGA, RTL & Power Electronics — building reliable hardware for safety-critical systems. Published in Scientific Reports (Nature Portfolio). Shortlisted, GSI Helmholtz Centre.",
+  keywords: [
+    "Gokul R",
+    "Hardware Reliability",
+    "FPGA",
+    "RTL Design",
+    "Power Electronics",
+    "PCB Design",
+    "Edge AI",
+    "Fault Tolerance",
+    "ISO 26262",
+    "IEC 61508",
+    "SASTRA University",
+    "GSI Helmholtz",
+    "Germany MS",
+  ],
+  authors: [{ name: "Gokul R." }],
   openGraph: {
-    title: "Gokul R — Hardware Systems Engineer",
-    description: "Designing hardware systems from RTL architecture to PCB implementation.",
+    title: "Gokul R. — Hardware Reliability & Embedded Systems Engineer",
+    description:
+      "Building hardware whose arithmetic is as trustworthy as the silicon it switches.",
     type: "website",
   },
 };
@@ -20,9 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased">
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
