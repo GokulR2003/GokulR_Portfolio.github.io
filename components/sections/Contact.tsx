@@ -159,7 +159,7 @@ export default function Contact() {
                             fontSize: '0.95rem',
                         }}
                     >
-                        Thanjavur, Tamil Nadu · India
+                        Coimbatore, Tamil Nadu · India
                     </span>
                 </div>
 

@@ -115,7 +115,7 @@ export default function About() {
                                     }}
                                 >
                                     <span style={{ width: 6, height: 6, background: 'var(--rust)' }} />
-                                    THANJAVUR, TN · IN
+                                    COIMBATORE, TN · IN
                                 </div>
                             </div>
                         </div>
