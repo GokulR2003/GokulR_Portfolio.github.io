@@ -57,7 +57,7 @@ export default function About() {
                                 }}
                             >
                                 <Image
-                                    src="/profile.png"
+                                    src="/Gokul_Profilepic.jpg"
                                     alt="Gokul R"
                                     fill
                                     style={{
