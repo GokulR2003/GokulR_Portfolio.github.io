@@ -3,6 +3,7 @@
 import { motion, type Variants } from 'framer-motion';
 import Image from 'next/image';
 import TitleBlock from '@/components/TitleBlock';
+import { asset } from '@/lib/asset';
 
 const fadeUp: Variants = {
     hidden: { opacity: 0, y: 18 },
@@ -57,7 +58,7 @@ export default function About() {
                                 }}
                             >
                                 <Image
-                                    src="/Gokul_Profilepic.jpg"
+                                    src={asset('/Gokul_Profilepic.jpg')}
                                     alt="Gokul R"
                                     fill
                                     style={{
