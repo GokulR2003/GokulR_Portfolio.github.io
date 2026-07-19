@@ -157,7 +157,7 @@ export default function Navbar() {
                             </a>
                         ))}
                         <a
-                            href={asset('/Gokul_R_Resume.pdf')}
+                            href={asset('/Gokul_R_Europass_CV_with_photo.pdf')}
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{
@@ -280,7 +280,7 @@ export default function Navbar() {
                             </a>
                         ))}
                         <a
-                            href={asset('/Gokul_R_Resume.pdf')}
+                            href={asset('/Gokul_R_Europass_CV_with_photo.pdf')}
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{

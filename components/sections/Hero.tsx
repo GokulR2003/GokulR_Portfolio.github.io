@@ -143,7 +143,7 @@ export default function Hero() {
                         <a href="#research" onClick={(e) => { e.preventDefault(); document.querySelector('#research')?.scrollIntoView({ behavior: 'smooth' }); }} className="btn btn-outline">
                             Read Research
                         </a>
-                        <a href={asset('/Gokul_R_Resume.pdf')} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                        <a href={asset('/Gokul_R_Europass_CV_with_photo.pdf')} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                             Download CV ↓
                         </a>
                     </motion.div>
